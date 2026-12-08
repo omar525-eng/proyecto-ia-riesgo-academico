@@ -1,0 +1,72 @@
+==============================================================
+  01_alumno_bajo_riesgo.json  Caso típico: alumno real del conjunto de prueba que aprobó con 17
+  Escenario : E1_alerta_temprana  (modelo: Red neuronal (MLP))
+  Probabilidad estimada de reprobar: 0.7%   (umbral de alerta: 10%)
+  RESULTADO : sin riesgo detectado (seguimiento normal)
+  Nota: es un apoyo para el tutor; la decisión final es humana.
+==============================================================
+==============================================================
+  02_alumno_alto_riesgo.json  Caso típico: alumno real de prueba que reprobó (G3 = 9)
+  Escenario : E1_alerta_temprana  (modelo: Red neuronal (MLP))
+  Probabilidad estimada de reprobar: 84.6%   (umbral de alerta: 10%)
+  RESULTADO : >>> EN RIESGO <<<  prioridad ALTA -> canalizar a tutoría para revisión
+  Factores que más suben la probabilidad:
+    - materias reprobadas antes: 3 (típico: 0) -> si fuera típico bajaría 61.1%
+    - escuela: MS (típico: GP) -> si fuera típico bajaría 14.0%
+    - quiere estudiar universidad: no (típico: yes) -> si fuera típico bajaría 7.3%
+  Nota: es un apoyo para el tutor; la decisión final es humana.
+==============================================================
+==============================================================
+  03_error_falso_negativo.json  Error del modelo E1: alumno real que reprobó (G3 = 8) y no se detectó
+  Escenario : E1_alerta_temprana  (modelo: Red neuronal (MLP))
+  Probabilidad estimada de reprobar: 8.5%   (umbral de alerta: 10%)
+  RESULTADO : sin riesgo detectado (seguimiento normal)
+  Factores que más suben la probabilidad:
+    - edad: 15 (típico: 17) -> si fuera típico bajaría 3.2%
+    - zona: R (típico: U) -> si fuera típico bajaría 1.9%
+    - trabajo del padre: services (típico: other) -> si fuera típico bajaría 1.7%
+  Nota: es un apoyo para el tutor; la decisión final es humana.
+==============================================================
+==============================================================
+  04_mismo_alumno_con_parcial.json  El mismo alumno del caso 03, ya con su 1er parcial (G1 = 7) -> escenario E2
+  Escenario : E2_con_primer_parcial  (modelo: SVM)
+  Probabilidad estimada de reprobar: 52.5%   (umbral de alerta: 20%)
+  RESULTADO : >>> EN RIESGO <<<  prioridad ALTA -> canalizar a tutoría para revisión
+  Regla simple (parcial 1 < 10): sí
+  Factores que más suben la probabilidad:
+    - calificación del 1er parcial: 7 (típico: 12) -> si fuera típico bajaría 51.1%
+    - edad: 15 (típico: 17) -> si fuera típico bajaría 20.0%
+    - tiempo libre: 4 (típico: 3) -> si fuera típico bajaría 8.9%
+  Nota: es un apoyo para el tutor; la decisión final es humana.
+==============================================================
+==============================================================
+  05_falsa_alarma.json  Error del modelo: alumno real que aprobó apenas (G3 = 10) y se marcó en riesgo
+  Escenario : E1_alerta_temprana  (modelo: Red neuronal (MLP))
+  Probabilidad estimada de reprobar: 84.1%   (umbral de alerta: 10%)
+  RESULTADO : >>> EN RIESGO <<<  prioridad ALTA -> canalizar a tutoría para revisión
+  Factores que más suben la probabilidad:
+    - materias reprobadas antes: 3 (típico: 0) -> si fuera típico bajaría 69.6%
+    - escuela: MS (típico: GP) -> si fuera típico bajaría 15.1%
+    - zona: R (típico: U) -> si fuera típico bajaría 2.1%
+  Nota: es un apoyo para el tutor; la decisión final es humana.
+==============================================================
+==============================================================
+  06_limite_valores_extremos.json  Caso límite: valores en el borde del rango permitido (edad 22, 93 faltas, 3 reprobadas)
+  Escenario : E1_alerta_temprana  (modelo: Red neuronal (MLP))
+  Probabilidad estimada de reprobar: 50.6%   (umbral de alerta: 10%)
+  RESULTADO : >>> EN RIESGO <<<  prioridad ALTA -> canalizar a tutoría para revisión
+  Factores que más suben la probabilidad:
+    - materias reprobadas antes: 3 (típico: 0) -> si fuera típico bajaría 21.9%
+    - quiere estudiar universidad: no (típico: yes) -> si fuera típico bajaría 11.5%
+    - horas de estudio: 1 (típico: 2) -> si fuera típico bajaría 3.0%
+  ADVERTENCIA: faltas = 93 está fuera de lo visto al entrenar (0-32); la predicción es poco confiable
+  Nota: es un apoyo para el tutor; la decisión final es humana.
+==============================================================
+==============================================================
+  07_invalido_fuera_de_rango.json  Caso límite: edad 30 fuera del rango del estudio (15-22) -> debe rechazarse
+  ENTRADA RECHAZADA: 'age' = 30 está fuera del rango válido [15, 22]
+==============================================================
+==============================================================
+  08_incompleto.json  Caso límite: faltan datos obligatorios -> debe rechazarse
+  ENTRADA RECHAZADA: Faltan datos: higher, absences
+==============================================================

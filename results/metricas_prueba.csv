@@ -1,0 +1,11 @@
+escenario,modelo,accuracy,balanced_accuracy,precision,recall,f1,f2,roc_auc,VP,FP,VN,FN,umbral,cv_f2,params
+E1_alerta_temprana,Base: clase mayoritaria,0.8466,0.5,0.0,0.0,0.0,0.0,,0,0,138,25,,,-
+E1_alerta_temprana,Base: regla simple,0.8405,0.6601,0.4762,0.4,0.4348,0.4132,,10,11,127,15,,,-
+E1_alerta_temprana,KNN,0.5706,0.6972,0.2472,0.88,0.386,0.582,0.7245,22,67,71,3,0.1,0.5861,"n_neighbors=9, weights=distance"
+E1_alerta_temprana,SVM,0.7362,0.7132,0.3269,0.68,0.4416,0.5592,0.767,17,35,103,8,0.15,0.6421,"C=0.1, kernel=linear"
+E1_alerta_temprana,Red neuronal (MLP),0.6564,0.7152,0.2817,0.8,0.4167,0.5848,0.7759,20,51,87,5,0.1,0.6461,"alpha=3.0, hidden_layer_sizes=(8,)"
+E2_con_primer_parcial,Base: clase mayoritaria,0.8466,0.5,0.0,0.0,0.0,0.0,,0,0,138,25,,,-
+E2_con_primer_parcial,Base: regla simple,0.8221,0.8458,0.4583,0.88,0.6027,0.7432,,22,26,112,3,,,-
+E2_con_primer_parcial,KNN,0.7791,0.8204,0.4,0.88,0.55,0.7097,0.8583,22,33,105,3,0.1,0.7174,"n_neighbors=21, weights=distance"
+E2_con_primer_parcial,SVM,0.8528,0.8475,0.5122,0.84,0.6364,0.7447,0.9035,21,20,118,4,0.2,0.8134,"C=0.1, kernel=linear"
+E2_con_primer_parcial,Red neuronal (MLP),0.7853,0.8241,0.4074,0.88,0.557,0.7143,0.8965,22,32,106,3,0.05,0.7976,"alpha=1.0, hidden_layer_sizes=(32, 16)"

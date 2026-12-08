@@ -1,0 +1,20 @@
+﻿============================= test session starts =============================
+platform win32 -- Python 3.14.2, pytest-9.1.1, pluggy-1.7.0 -- C:\Python314\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\lalo5\Documents\UTAGS\7A\Fundamentos de Inteligencia Artificial\3 Proyecto\proyecto-ia-riesgo-academico\proyecto-ia-riesgo-academico
+plugins: anyio-4.16.0
+collecting ... collected 11 items
+
+tests/test_casos.py::test_datos_tamano_y_clases PASSED                   [  9%]
+tests/test_casos.py::test_sin_fuga_de_informacion PASSED                 [ 18%]
+tests/test_casos.py::test_caso_1_bajo_riesgo PASSED                      [ 27%]
+tests/test_casos.py::test_caso_2_alto_riesgo PASSED                      [ 36%]
+tests/test_casos.py::test_caso_3_parcial_cambia_escenario_y_detecta PASSED [ 45%]
+tests/test_casos.py::test_mas_reprobadas_mas_riesgo PASSED               [ 54%]
+tests/test_casos.py::test_limite_valores_extremos_da_advertencia PASSED  [ 63%]
+tests/test_casos.py::test_rechaza_fuera_de_rango PASSED                  [ 72%]
+tests/test_casos.py::test_rechaza_incompleto PASSED                      [ 81%]
+tests/test_casos.py::test_rechaza_categoria_invalida PASSED              [ 90%]
+tests/test_casos.py::test_rechaza_texto_en_numero PASSED                 [100%]
+
+============================= 11 passed in 4.02s ==============================

@@ -1,0 +1,7 @@
+escenario,nivel,alumnos,realmente_en_riesgo,proporcion_en_riesgo
+E1_alerta_temprana,ALTA,8,4,0.5
+E1_alerta_temprana,MEDIA,63,16,0.254
+E1_alerta_temprana,sin alerta,92,5,0.0543
+E2_con_primer_parcial,ALTA,25,15,0.6
+E2_con_primer_parcial,MEDIA,16,6,0.375
+E2_con_primer_parcial,sin alerta,122,4,0.0328

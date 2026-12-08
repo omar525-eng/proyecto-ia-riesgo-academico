@@ -1,0 +1,11 @@
+escenario,variable,nombre,importancia_media,desv_std
+E1_alerta_temprana,school,Escuela,0.08956521739130434,0.023601869399804794
+E1_alerta_temprana,failures,Materias reprobadas antes,0.051690821256038647,0.027592348954621943
+E1_alerta_temprana,higher,Quiere estudiar universidad,0.027149758454106273,0.011622027803159624
+E1_alerta_temprana,Fjob,Trabajo del padre,0.015681159420289827,0.004115771922728317
+E1_alerta_temprana,address,Zona (urbana/rural),0.011768115942028971,0.0052610093006555106
+E1_alerta_temprana,guardian,Tutor legal,0.010811594202898537,0.00650298968830709
+E1_alerta_temprana,freetime,Tiempo libre,0.009574879227053116,0.006455154822402409
+E1_alerta_temprana,goout,Salidas con amigos,0.007777777777777772,0.0046244275190928975
+E1_alerta_temprana,famrel,Relación familiar,0.005806763285024149,0.003662192632985619
+E1_alerta_temprana,absences,Faltas,0.00338164251207728,0.011391791936395956

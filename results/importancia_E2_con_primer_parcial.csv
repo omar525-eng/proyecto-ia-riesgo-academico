@@ -1,0 +1,11 @@
+escenario,variable,nombre,importancia_media,desv_std
+E2_con_primer_parcial,G1,Calificación parcial 1,0.35230917874396134,0.0647149181455596
+E2_con_primer_parcial,school,Escuela,0.011613526570048256,0.004203686971416379
+E2_con_primer_parcial,guardian,Tutor legal,0.00837681159420287,0.004999950990448027
+E2_con_primer_parcial,failures,Materias reprobadas antes,0.005256038647342949,0.006410859185679517
+E2_con_primer_parcial,reason,Motivo de elegir la escuela,0.0051207729468598605,0.002392938493995919
+E2_con_primer_parcial,higher,Quiere estudiar universidad,0.0030821256038646937,0.001619878152102791
+E2_con_primer_parcial,traveltime,Tiempo de traslado,0.0026763285024154074,0.0025353989890731293
+E2_con_primer_parcial,Medu,Escolaridad de la madre,0.0017681159420289286,0.0010880188045868818
+E2_con_primer_parcial,famrel,Relación familiar,0.0015265700483091172,0.0008297936445829516
+E2_con_primer_parcial,absences,Faltas,0.0013140096618357022,0.0007548608689709971

@@ -1,0 +1,71 @@
+{
+  "semilla": 42,
+  "proporcion_prueba": 0.25,
+  "datos": {
+    "n": 649,
+    "en_riesgo": 100,
+    "tasa_riesgo": 0.15408320493066255,
+    "G3_igual_0": 15,
+    "faltantes": 0,
+    "duplicados": 0,
+    "tasa_riesgo_por_escuela": {
+      "GP": 0.076,
+      "MS": 0.301
+    },
+    "corr_G1_G3": 0.8263871247890486,
+    "corr_G2_G3": 0.9185480035603523
+  },
+  "particion": {
+    "entrenamiento": 486,
+    "prueba": 163,
+    "riesgo_entrenamiento": 75,
+    "riesgo_prueba": 25
+  },
+  "objetivos": {
+    "E1_alerta_temprana": {
+      "modelo": "Red neuronal (MLP)",
+      "recall_prueba": 0.8,
+      "recall_min": 0.6,
+      "cumple_recall": true,
+      "f2_modelo_prueba": 0.5848,
+      "f2_regla_prueba": 0.4132,
+      "supera_regla_prueba": true,
+      "f2_modelo_promedio20": 0.6019,
+      "f2_regla_promedio20": 0.4929,
+      "supera_regla_promedio20": true
+    },
+    "E2_con_primer_parcial": {
+      "modelo": "SVM",
+      "recall_prueba": 0.84,
+      "recall_min": 0.8,
+      "cumple_recall": true,
+      "f2_modelo_prueba": 0.7447,
+      "f2_regla_prueba": 0.7432,
+      "supera_regla_prueba": true,
+      "f2_modelo_promedio20": 0.7774,
+      "f2_regla_promedio20": 0.7987,
+      "supera_regla_promedio20": false
+    }
+  },
+  "modelos_finales": {
+    "E1_alerta_temprana": {
+      "nombre": "Red neuronal (MLP)",
+      "umbral": 0.1,
+      "params": {
+        "alpha": "3.0",
+        "hidden_layer_sizes": "(8,)"
+      },
+      "n_variables": 25
+    },
+    "E2_con_primer_parcial": {
+      "nombre": "SVM",
+      "umbral": 0.2,
+      "params": {
+        "C": "0.1",
+        "kernel": "linear"
+      },
+      "n_variables": 26
+    }
+  },
+  "tiempo_segundos": 228.4
+}

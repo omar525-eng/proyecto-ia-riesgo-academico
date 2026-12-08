@@ -1,0 +1,117 @@
+Datos: 649 alumnos, 33 columnas originales
+Faltantes: 0 | duplicados: 0
+En riesgo (G3<10): 100 (15.4%)
+Entrenamiento: 486 | Prueba: 163 (riesgo en prueba: 25)
+
+===== Escenario E1_alerta_temprana =====
+Base: clase mayoritaria      F2=0.000 F1=0.000 recall=0.000 precision=0.000
+Base: regla simple           F2=0.413 F1=0.435 recall=0.400 precision=0.476
+KNN                          F2=0.582 F1=0.386 recall=0.880 precision=0.247 AUC=0.724 | CV-F2=0.586 umbral=0.1 | n_neighbors=9, weights=distance
+SVM                          F2=0.559 F1=0.442 recall=0.680 precision=0.327 AUC=0.767 | CV-F2=0.642 umbral=0.15 | C=0.1, kernel=linear
+Red neuronal (MLP)           F2=0.585 F1=0.417 recall=0.800 precision=0.282 AUC=0.776 | CV-F2=0.646 umbral=0.1 | alpha=3.0, hidden_layer_sizes=(8,)
+--> Modelo elegido para E1_alerta_temprana: Red neuronal (MLP) (CV-F2 0.646)
+
+===== Escenario E2_con_primer_parcial =====
+Base: clase mayoritaria      F2=0.000 F1=0.000 recall=0.000 precision=0.000
+Base: regla simple           F2=0.743 F1=0.603 recall=0.880 precision=0.458
+KNN                          F2=0.710 F1=0.550 recall=0.880 precision=0.400 AUC=0.858 | CV-F2=0.717 umbral=0.1 | n_neighbors=21, weights=distance
+SVM                          F2=0.745 F1=0.636 recall=0.840 precision=0.512 AUC=0.903 | CV-F2=0.813 umbral=0.2 | C=0.1, kernel=linear
+Red neuronal (MLP)           F2=0.714 F1=0.557 recall=0.880 precision=0.407 AUC=0.897 | CV-F2=0.798 umbral=0.05 | alpha=1.0, hidden_layer_sizes=(32, 16)
+--> Modelo elegido para E2_con_primer_parcial: SVM (CV-F2 0.813)
+
+===== Estabilidad: 20 divisiones distintas =====
+  repetición 1/20 lista
+  repetición 2/20 lista
+  repetición 3/20 lista
+  repetición 4/20 lista
+  repetición 5/20 lista
+  repetición 6/20 lista
+  repetición 7/20 lista
+  repetición 8/20 lista
+  repetición 9/20 lista
+  repetición 10/20 lista
+  repetición 11/20 lista
+  repetición 12/20 lista
+  repetición 13/20 lista
+  repetición 14/20 lista
+  repetición 15/20 lista
+  repetición 16/20 lista
+  repetición 17/20 lista
+  repetición 18/20 lista
+  repetición 19/20 lista
+  repetición 20/20 lista
+                                                      f2_mean  ...  roc_auc_std
+escenario             modelo             variables             ...             
+E1_alerta_temprana    Base: regla simple minimizadas   0.4929  ...          NaN
+                      KNN                minimizadas   0.5560  ...       0.0498
+                      Red neuronal (MLP) minimizadas   0.6019  ...       0.0377
+                                         todas         0.6089  ...       0.0414
+                      SVM                minimizadas   0.5960  ...       0.0400
+E2_con_primer_parcial Base: regla simple minimizadas   0.7987  ...          NaN
+                      KNN                minimizadas   0.7248  ...       0.0208
+                      Red neuronal (MLP) minimizadas   0.7607  ...       0.0255
+                      SVM                minimizadas   0.7774  ...       0.0220
+                                         todas         0.7683  ...       0.0233
+
+[10 rows x 10 columns]
+
+===== Revisión de sesgos (predicciones fuera de muestra, CV 5 pliegues) =====
+            escenario variable      grupo   n  riesgo_real  marcados_en_riesgo  recall  tasa_fp  precision
+   E1_alerta_temprana      sex    Mujeres 383       0.1305              0.4595  0.8800   0.3964     0.2500
+   E1_alerta_temprana      sex    Hombres 266       0.1880              0.4474  0.9000   0.3426     0.3782
+   E1_alerta_temprana   school Escuela GP 423       0.0757              0.2459  0.8125   0.1995     0.2500
+   E1_alerta_temprana   school Escuela MS 226       0.3009              0.8451  0.9265   0.8101     0.3298
+   E1_alerta_temprana  address     Urbana 452       0.1239              0.3562  0.8929   0.2803     0.3106
+   E1_alerta_temprana  address      Rural 197       0.2234              0.6802  0.8864   0.6209     0.2910
+E2_con_primer_parcial      sex    Mujeres 383       0.1305              0.2167  0.8800   0.1171     0.5301
+E2_con_primer_parcial      sex    Hombres 266       0.1880              0.3120  0.8600   0.1852     0.5181
+E2_con_primer_parcial   school Escuela GP 423       0.0757              0.1348  0.7812   0.0818     0.4386
+E2_con_primer_parcial   school Escuela MS 226       0.3009              0.4823  0.9118   0.2975     0.5688
+E2_con_primer_parcial  address     Urbana 452       0.1239              0.2035  0.8571   0.1111     0.5217
+E2_con_primer_parcial  address      Rural 197       0.2234              0.3756  0.8864   0.2288     0.5270
+
+===== Mitigación: quitar escuela y zona =====
+            escenario             version  umbral  precision  recall     f1     f2  roc_auc  tasa_fp_GP  recall_GP  tasa_fp_MS  recall_MS
+   E1_alerta_temprana        modelo final     0.1     0.3017    0.89 0.4506 0.6403   0.8179      0.1995     0.8125      0.8101     0.9265
+   E1_alerta_temprana sin escuela ni zona     0.1     0.2468    0.78 0.3750 0.5447   0.7562      0.3734     0.8438      0.5823     0.7500
+E2_con_primer_parcial        modelo final     0.2     0.5241    0.87 0.6541 0.7686   0.9317      0.0818     0.7812      0.2975     0.9118
+E2_con_primer_parcial sin escuela ni zona     0.2     0.5030    0.83 0.6264 0.7345   0.9266      0.1049     0.8125      0.2595     0.8382
+
+===== Objetivos =====
+{
+  "E1_alerta_temprana": {
+    "modelo": "Red neuronal (MLP)",
+    "recall_prueba": 0.8,
+    "recall_min": 0.6,
+    "cumple_recall": true,
+    "f2_modelo_prueba": 0.5848,
+    "f2_regla_prueba": 0.4132,
+    "supera_regla_prueba": true,
+    "f2_modelo_promedio20": 0.6019,
+    "f2_regla_promedio20": 0.4929,
+    "supera_regla_promedio20": true
+  },
+  "E2_con_primer_parcial": {
+    "modelo": "SVM",
+    "recall_prueba": 0.84,
+    "recall_min": 0.8,
+    "cumple_recall": true,
+    "f2_modelo_prueba": 0.7447,
+    "f2_regla_prueba": 0.7432,
+    "supera_regla_prueba": true,
+    "f2_modelo_promedio20": 0.7774,
+    "f2_regla_promedio20": 0.7987,
+    "supera_regla_promedio20": false
+  }
+}
+
+===== Niveles de prioridad (prueba) =====
+            escenario      nivel  alumnos  realmente_en_riesgo  proporcion_en_riesgo
+   E1_alerta_temprana       ALTA        8                    4                0.5000
+   E1_alerta_temprana      MEDIA       63                   16                0.2540
+   E1_alerta_temprana sin alerta       92                    5                0.0543
+E2_con_primer_parcial       ALTA       25                   15                0.6000
+E2_con_primer_parcial      MEDIA       16                    6                0.3750
+E2_con_primer_parcial sin alerta      122                    4                0.0328
+
+Listo en 228.4 s. Modelo guardado en C:\Users\lalo5\Documents\UTAGS\7A\Fundamentos de Inteligencia Artificial\3 Proyecto\proyecto-ia-riesgo-academico\proyecto-ia-riesgo-academico\models\modelo_final.joblib
